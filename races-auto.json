@@ -1,49 +1,7 @@
 {
-  "generatedAt": "2026-11-30T18:13:05Z",
+  "generatedAt": "2026-12-07T18:18:26Z",
   "source": "https://racescalendar.com/races/list/?ical=1",
   "races": [
-    {
-      "id": "auto-3rd-time-trials-50m-lc-session-1-20261205t140000",
-      "name": "3rd Time Trials (50m LC) — Session 1",
-      "date": "2026-12-05",
-      "endDate": null,
-      "type": "swim",
-      "distance": "50m (auto-detected from listing — confirm on event site)",
-      "city": "Cottonera",
-      "country": "Malta",
-      "fee": "Check event site",
-      "website": "https://racescalendar.com/race/3rd-time-trials-50m-lc/",
-      "notes": "3rd Time Trials (50m LC) – Session 1 takes place at Cottonera, Malta, on 5 December 2026, starting at 14:00. This long-course meeting uses a 50-metre pool.  This listing covers the opening session on 5 December. ASA also",
-      "source": "auto"
-    },
-    {
-      "id": "auto-eurosport-safi-5k-race-2026-20261206t080000",
-      "name": "Eurosport Safi 5k Race 2026",
-      "date": "2026-12-06",
-      "endDate": null,
-      "type": "run",
-      "distance": "5k / 5K (auto-detected from listing — confirm on event site)",
-      "city": "Hal Safi Church",
-      "country": "Malta",
-      "fee": "Check event site",
-      "website": "https://racescalendar.com/race/eurosport-safi-5k-race-2026/",
-      "notes": "The ninth edition of the Eurosport Safi 5K Race takes place on Sunday, 6 December 2026, starting at 08:00 at Safi Church, Ħal Safi, Malta.  Organised by Rush Athletic Club in collaboration with Safi Local Council and Sou",
-      "source": "auto"
-    },
-    {
-      "id": "auto-3rd-time-trials-50m-lc-session-2-20261206t080000",
-      "name": "3rd Time Trials (50m LC) – Session 2",
-      "date": "2026-12-06",
-      "endDate": null,
-      "type": "swim",
-      "distance": "50m (auto-detected from listing — confirm on event site)",
-      "city": "Cottonera",
-      "country": "Malta",
-      "fee": "Check event site",
-      "website": "https://racescalendar.com/race/3rd-time-trials-50m-lc-session-2/",
-      "notes": "ASA of Malta’s second session of the 3rd Time Trials takes place at Cottonera on Sunday, 6 December 2026, starting at 08:00. ASA lists the competition as 50m long course.  The calendar end time is provisional. Check ASA’",
-      "source": "auto"
-    },
     {
       "id": "auto-valletta-edition-2026-20261208t070000",
       "name": "Valletta Edition 2026",
@@ -420,6 +378,48 @@
       "fee": "Check event site",
       "website": "https://racescalendar.com/race/mmba-xco-3/",
       "notes": "",
+      "source": "auto"
+    },
+    {
+      "id": "auto-2nd-masters-time-trials-50m-lc-20270314t090000",
+      "name": "2nd Masters Time Trials (50m LC)",
+      "date": "2027-03-14",
+      "endDate": null,
+      "type": "swim",
+      "distance": "50m (auto-detected from listing — confirm on event site)",
+      "city": "Tal-Qroqq",
+      "country": "Malta",
+      "fee": "Check event site",
+      "website": "https://racescalendar.com/race/2nd-masters-time-trials-50m-lc/",
+      "notes": "2nd Masters Time Trials (50m LC) takes place at Tal-Qroqq Sports Complex, Malta, on 14 March 2027, starting at 09:00. This long-course meeting uses a 50-metre pool.  Check the official ASA event page for the session prog",
+      "source": "auto"
+    },
+    {
+      "id": "auto-st-patrick-s-ac-dingli-10k-2027-20270319t000000",
+      "name": "St Patrick’s AC Dingli 10K 2027",
+      "date": "2027-03-19",
+      "endDate": null,
+      "type": "run",
+      "distance": "10K (auto-detected from listing — confirm on event site)",
+      "city": "Dingli",
+      "country": "Malta",
+      "fee": "Check event site",
+      "website": "https://racescalendar.com/race/st-patricks-ac-dingli-10k-2027/",
+      "notes": "St Patrick’s AC Dingli 10K is listed for Friday, 19 March 2027, as part of the 2026/2027 Road Running League.  The date is corroborated by Mellieħa AC’s current league registration page. Start time, detailed course and i",
+      "source": "auto"
+    },
+    {
+      "id": "auto-la-valette-marathon-2027-marathon-half-marathon-10k-5k-20270",
+      "name": "La Valette Marathon 2027 – Marathon, Half Marathon, 10K & 5K",
+      "date": "2027-03-21",
+      "endDate": null,
+      "type": "run",
+      "distance": "10K / 5K (auto-detected from listing — confirm on event site)",
+      "city": "Malta",
+      "country": "Malta",
+      "fee": "Check event site",
+      "website": "https://racescalendar.com/race/la-valette-marathon-2027-marathon-half-marathon-10k-5k/",
+      "notes": "La Valette Marathon takes place on Sunday, 21 March 2027, with marathon, half marathon, 10K and 5K options. The organiser lists different starting locations by distance: San Pawl il-Baħar for the marathon, Exiles in Slie",
       "source": "auto"
     }
   ]
