@@ -412,6 +412,31 @@
     return "past";
   }
 
+  // Race text comes from an outside feed (racescalendar.com), so it goes into
+  // the page as text, never as markup: other apps share this site's address
+  // and browser storage.
+  function esc(v){
+    return String(v ?? "").replace(/[&<>"']/g, c =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  // Only absolute http(s) links: a javascript: or data: link would run on a tap.
+  function safeUrl(v){
+    const s = String(v ?? "").trim();
+    if (!s) return "";
+    try {
+      const u = new URL(s);
+      return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function eventLinkHTML(url){
+    const u = safeUrl(url);
+    return u ? `<a class="race-link" href="${esc(u)}" target="_blank" rel="noopener">Event site →</a>` : "";
+  }
+
   function buildTypePills(){
     const wrap = document.getElementById("typePills");
     wrap.innerHTML = "";
@@ -462,9 +487,9 @@
     section.innerHTML = `
       <div class="next-up-card" style="--card-color:${meta.color}">
         <p class="next-up-label">Next up <span class="countdown">${formatCountdown(daysUntil(r.date))}</span></p>
-        <p class="next-up-name">${r.name}</p>
-        <p class="next-up-meta"><strong>${formatDateLong(r.date)}</strong> · ${meta.label} · ${r.city}</p>
-        <a class="race-link" href="${r.website}" target="_blank" rel="noopener">Event site →</a>
+        <p class="next-up-name">${esc(r.name)}</p>
+        <p class="next-up-meta"><strong>${formatDateLong(r.date)}</strong> · ${meta.label} · ${esc(r.city)}</p>
+        ${eventLinkHTML(r.website)}
       </div>
     `;
   }
@@ -499,15 +524,15 @@
         </div>
         <div class="race-body">
           <div class="race-top">
-            <p class="race-name">${r.name}</p>
+            <p class="race-name">${esc(r.name)}</p>
             <span class="type-tag" style="--card-color:${meta.color}">${meta.label}</span>
           </div>
           ${r.source === "curated" ? `<p class="verified-tag">✓ Hand-checked</p>` : ""}
-          <p class="race-detail"><span class="k">Distance —</span> ${r.distance}</p>
-          <p class="race-detail"><span class="k">Where —</span> ${r.city}, ${r.country}</p>
-          <p class="race-detail"><span class="k">Fee —</span> ${r.fee}</p>
-          ${r.notes ? `<p class="race-note">${r.notes}</p>` : ""}
-          <a class="race-link" href="${r.website}" target="_blank" rel="noopener">Event site →</a>
+          <p class="race-detail"><span class="k">Distance —</span> ${esc(r.distance)}</p>
+          <p class="race-detail"><span class="k">Where —</span> ${esc(r.city)}, ${esc(r.country)}</p>
+          <p class="race-detail"><span class="k">Fee —</span> ${esc(r.fee)}</p>
+          ${r.notes ? `<p class="race-note">${esc(r.notes)}</p>` : ""}
+          ${eventLinkHTML(r.website)}
         </div>
       </article>
     `;
