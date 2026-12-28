@@ -1,49 +1,7 @@
 {
-  "generatedAt": "2026-12-21T14:05:01Z",
+  "generatedAt": "2026-12-28T15:27:43Z",
   "source": "https://racescalendar.com/races/list/?ical=1",
   "races": [
-    {
-      "id": "auto-polrun-5km-boxing-day-edition-2026-20261226t080000",
-      "name": "POLRUN 5km – Boxing Day Edition 2026",
-      "date": "2026-12-26",
-      "endDate": null,
-      "type": "run",
-      "distance": "5km (auto-detected from listing — confirm on event site)",
-      "city": "Bahar ic-Caghaq",
-      "country": "Malta",
-      "fee": "Check event site",
-      "website": "https://racescalendar.com/race/polrun-5km-boxing-day-edition-2026/",
-      "notes": "Start Boxing Day with purpose at the POLRUN 5km Boxing Day Edition, in aid of L-Istrina.  Join the Malta Police Force on Saturday, 26 December 2026 at 08:00 for a 5km run along Coast Road, Baħar iċ-Ċagħaq.  The event wel",
-      "source": "auto"
-    },
-    {
-      "id": "auto-si-iewi-end-of-year-race-2026-20261227t000000",
-      "name": "Siġġiewi End of Year Race 2026",
-      "date": "2026-12-27",
-      "endDate": null,
-      "type": "run",
-      "distance": "5km / 1km / 500m (auto-detected from listing — confirm on event site)",
-      "city": "Siggiewi",
-      "country": "Malta",
-      "fee": "Check event site",
-      "website": "https://racescalendar.com/race/siggiewi-end-of-year-race-2026/",
-      "notes": "The third Siġġiewi End of Year Race takes place on 27 December 2026, organised by Siġġiewi Local Council in support of Id-Dar tal-Providenza.  Routes start and finish at Dar tal-Providenza.   5km run or walk 1km youth ra",
-      "source": "auto"
-    },
-    {
-      "id": "auto-gharb-run-2026-20261227t083000",
-      "name": "Gharb Run 2026",
-      "date": "2026-12-27",
-      "endDate": null,
-      "type": "run",
-      "distance": "10K / 5K / 2K / 1K (auto-detected from listing — confirm on event site)",
-      "city": "Gharb",
-      "country": "Malta",
-      "fee": "Check event site",
-      "website": "https://racescalendar.com/race/gharb-run-2026/",
-      "notes": "Fully booked — registration closed. Għarb Local Council has confirmed that bookings for Għarb Run 2026 are now closed.  Għarb Run takes place on Sunday, 27 December 2026, in Għarb, Gozo, organised by Għarb Local Council.",
-      "source": "auto"
-    },
     {
       "id": "auto-attard-10k-20270110t000000",
       "name": "Attard 10K",
@@ -420,6 +378,48 @@
       "fee": "Check event site",
       "website": "https://racescalendar.com/race/coop-services-34th-easter-international-swim-meet-and-national-championships-50m-lc-session-8/",
       "notes": "Session 8 of the COOP Services 34th Easter International Swim Meet and National Championships takes place at Tal-Qroqq Sports Complex, Malta, on 3 April 2027, starting at 17:00. Racing is in a 50-metre pool.  Check the o",
+      "source": "auto"
+    },
+    {
+      "id": "auto-hudson-race-series-maqluba-2027-10k-5k-20270411t000000",
+      "name": "Hudson Race Series Maqluba 2027 – 10K & 5K",
+      "date": "2027-04-11",
+      "endDate": null,
+      "type": "run",
+      "distance": "10K / 5K / 5 km (auto-detected from listing — confirm on event site)",
+      "city": "Maqluba",
+      "country": "Malta",
+      "fee": "Check event site",
+      "website": "https://racescalendar.com/race/hudson-race-series-maqluba-2027-10k-5k/",
+      "notes": "The Maqluba edition of the Hudson Race Series takes place on 11 April 2027, with 10K and 5K road races in Malta.  The race is held around Maqluba in Qrendi. The course starts with a climb and uses a 5 km loop, completed",
+      "source": "auto"
+    },
+    {
+      "id": "auto-national-5k-road-running-championship-2027-20270411t000000",
+      "name": "National 5K Road Running Championship 2027",
+      "date": "2027-04-11",
+      "endDate": null,
+      "type": "run",
+      "distance": "5K (auto-detected from listing — confirm on event site)",
+      "city": "Ta Qali",
+      "country": "Malta",
+      "fee": "Check event site",
+      "website": "https://racescalendar.com/race/national-5k-road-running-championship-2027/",
+      "notes": "The National 5K Road Running Championship is listed for Sunday, 11 April 2027, at Ta’ Qali as part of the 2026/2027 Road Running League.  The date is corroborated by Mellieħa AC’s current league registration page. Start",
+      "source": "auto"
+    },
+    {
+      "id": "auto-il-irja-t-g-awdex-2027-20270425t073000",
+      "name": "il-Ġirja t’Għawdex 2027",
+      "date": "2027-04-25",
+      "endDate": null,
+      "type": "run",
+      "distance": "10K / 5K / 2K / 900m (auto-detected from listing — confirm on event site)",
+      "city": "Xaghra",
+      "country": "Malta",
+      "fee": "Check event site",
+      "website": "https://racescalendar.com/race/il-girja-tghawdex-2027/",
+      "notes": "The 52nd edition of il-Ġirja t’Għawdex takes place on Sunday, 25 April 2027, starting and finishing at Xagħra Square, Gozo. Organised by Run Gozo, the event offers races, walkathons and activities for families and childr",
       "source": "auto"
     }
   ]
