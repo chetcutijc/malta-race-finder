@@ -220,6 +220,9 @@
     const parts = [...new Set(raw.split("/").map(p => p.trim())
       .filter(p => p && !/^0+\s*m$/i.test(p))   // the tail of "2,000m elevation"
       .map(p => p.replace(/^([\d.]+)\s*(km|k|m)$/i, (_, n, unit) => n + (/^m$/i.test(unit) ? " m" : " km"))))];
+    // The feed only reads numbers, so "Marathon, Half Marathon, 10K & 5K" comes as "10K / 5K".
+    // Leave a list like that out: the name above it has them all.
+    if (/marathon/i.test(r.name) && !parts.some(p => /^(21|42)/.test(p))) return "";
     // Swim meets are named after the pool: "(50m LC)" is its length, not a race distance.
     if (r.type === "swim" && parts.length === 1 && /^(25|50) m$/.test(parts[0]) && /\b[LS]C\b/.test(r.name)) return parts[0] + " pool";
     return parts.join(", ");
