@@ -8,6 +8,7 @@ A dashboard of upcoming swim, run, trail and bike races — focused on Malta, wi
 
 ```
 index.html                       the dashboard — fetches both JSON files below and renders them
+fonts/                           the Overpass typeface and its licence
 races-curated.json               hand-checked entries (starts with the Malta Marathon). Never touched by automation.
 races-auto.json                  machine-refreshed entries. Overwritten by the workflow below — don't hand-edit.
 scripts/refresh_races.py         pulls racescalendar.com's ICS feed and rewrites races-auto.json
@@ -15,7 +16,17 @@ scripts/refresh_races.py         pulls racescalendar.com's ICS feed and rewrites
 test/                            a fixture feed + test suite for the script, no network needed
 ```
 
-Cards from `races-curated.json` show a small **✓ Hand-checked** tag so you can tell the two sources apart at a glance.
+Tap a race for its details. The ones from `races-curated.json` say **Hand-checked** there, so you can tell the two sources apart.
+
+The page tidies the list for reading and never changes the files, because TRI reads them too:
+
+- The sessions of one meet ("… Session 1", "… Session 2") become one entry with its sessions inside.
+- A race in both files on the same day shows once, as the hand-checked copy.
+- "10K / 10 km (auto-detected…)" becomes "10 km", and "(50m LC)" swim meets say "50 m pool".
+
+The tabs pick the kinds of race, several at once if you like, and the choice is remembered on that device. **Filter** has the search, place and dates.
+
+It shares its look with the other JC Projects apps: the Overpass typeface (in `fonts/`), one flat colour band per app (blue here), rows instead of cards, and light or dark following the phone.
 
 ## One-time setup after you upload this
 
@@ -70,7 +81,7 @@ Usually to `races-curated.json`, so it doesn't get touched by the next refresh:
 }
 ```
 
-`type` must be one of `run`, `trail`, `swim`, `bike`, `multisport`, `obstacle`. For a trip, just use a different `city`/`country` — the search box and date filter already work across everything in both files, not just Malta.
+`type` must be one of `run`, `trail`, `swim`, `bike`, `multisport`, `obstacle`. For a trip, just use a different `city`/`country` — the search and dates under **Filter** work across everything in both files, not just Malta. A Country choice appears there once there is more than one.
 
 ## Checking the automation script without waiting a week
 

@@ -2,415 +2,193 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light">
-<title>Malta Races — race finder</title>
-<meta name="description" content="Upcoming swim, run, trail and bike races in Malta, with a travel search for races elsewhere.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1d3fb0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101c4d" media="(prefers-color-scheme: dark)">
+<title>Malta Races</title>
+<meta name="description" content="Upcoming swim, run, trail and bike races in Malta.">
 <style>
+  /* Shared look of the JC Projects apps: Overpass, one flat colour band per app, rows instead
+     of cards, light or dark with the phone. Malta Races' band is blue; the colours below name
+     the kind of race. */
+  @font-face{font-family:Overpass;font-weight:100 900;font-display:swap;src:url(fonts/overpass-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F;}
+  @font-face{font-family:Overpass;font-weight:100 900;font-display:swap;src:url(fonts/overpass-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212;}
   :root{
-    --navy-900:#0f1626;
-    --navy-700:#182543;
-    --gold-500:#d9a441;
-    --gold-300:#e8c179;
-    --surface-50:#eef0ea;
-    --surface-0:#ffffff;
-    --line-200:#dde1d6;
-    --line-300:#cbd0c3;
-    --ink-900:#161c27;
-    --ink-600:#565f5c;
-    --ink-400:#848c85;
+    color-scheme:light dark;
+    --band:#1d3fb0; --on:#fff; --paper:#fff; --ink:#101629; --soft:#575e74; --line:#dfe3ee;
+    --run:#b8431f; --trail:#47682f; --swim:#0f6a84; --bike:#805b08; --multisport:#6b4a94; --obstacle:#7a4a22;
+    --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23575e74' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --band:#101c4d; --on:#cfd9ff; --paper:#0b0e1a; --ink:#eef0f8; --soft:#a2a9bf; --line:#262c42;
+    --run:#ff9d7c; --trail:#a9d18f; --swim:#74cde3; --bike:#f0c462; --multisport:#c9adf0; --obstacle:#dfab82;
+    --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23a2a9bf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+  }}
 
-    --c-run:#c1502e;
-    --c-trail:#4b6b3a;
-    --c-swim:#157089;
-    --c-bike:#b8892f;
-    --c-multi:#6b4e8e;
-    --c-ocr:#7a5230;
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0;}
+  [hidden]{display:none !important;}
+  html:has(dialog[open]){overflow:hidden;}
+  body{background:var(--paper);color:var(--ink);font:16px/1.45 Overpass,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;}
+  button,input,select{font:inherit;color:inherit;}
+  button{cursor:pointer;background:none;border:0;touch-action:manipulation;}
+  a{color:inherit;text-underline-offset:3px;}
+  h1,h2{line-height:1.2;}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+  .band :focus-visible{outline-color:var(--on);}
 
-    --radius:10px;
-    --font-display:'Oswald', 'Arial Narrow', sans-serif;
-    --font-body:'IBM Plex Sans', 'Segoe UI', sans-serif;
-    --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
-  }
+  /* Band: the next race, then the kinds of race as tabs. Several can be open at once. */
+  .band{background:var(--band);color:var(--on);padding:calc(env(safe-area-inset-top) + 18px) 16px 0;}
+  .band > *{max-width:1080px;margin-inline:auto;}
+  .top{display:flex;align-items:center;gap:8px;}
+  h1{margin-right:auto;font-size:34px;font-weight:900;line-height:1;}
+  #filterBtn{min-height:44px;padding:3px 18px 0;border-radius:22px;background:var(--on);color:var(--band);font-weight:800;}
+  .sum{min-height:100px;padding:14px 0 16px;}
+  .sum b{display:block;font-size:46px;font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+  .sum span{font-weight:600;}
+  .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(60px,1fr);margin-inline:-16px;overflow-x:auto;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{padding:10px 2px 8px;border-radius:12px 12px 0 0;font-size:13px;font-weight:600;line-height:1.15;}
+  .tab b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .tab[aria-pressed=true]{background:var(--paper);color:var(--ink);}
+  .tab:focus-visible{outline-offset:-4px;}
+  .tab[aria-pressed=true]:focus-visible{outline-color:var(--ink);}
 
-  *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;}
-  body{
-    margin:0;
-    background:var(--surface-50);
-    color:var(--ink-900);
-    font-family:var(--font-body);
-    line-height:1.45;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;}
-  button{font-family:inherit;}
-  .wrap{max-width:760px;margin:0 auto;padding:0 1.15rem;}
+  main{max-width:1112px;margin-inline:auto;padding:4px 16px calc(env(safe-area-inset-bottom) + 48px);}
+  #showing{display:flex;align-items:baseline;gap:16px;padding-top:12px;color:var(--soft);}
+  .text{min-height:44px;padding-top:3px;font-weight:800;text-decoration:underline;text-underline-offset:3px;}
+  h2{padding:18px 0 4px;font-size:19px;font-weight:900;}
+  .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:36px;align-items:start;}
+  .race{border-bottom:1px solid var(--line);}
+  summary{display:grid;grid-template-columns:40px minmax(0,1fr) 14px;column-gap:14px;align-items:start;padding:12px 0 10px;cursor:pointer;list-style:none;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"";width:13px;height:20px;background:var(--arrow) center / 13px no-repeat;transition:transform .15s;}
+  .race[open] summary::after{transform:rotate(180deg);}
+  .day{text-align:center;font-size:14px;font-weight:600;line-height:1.2;color:var(--soft);}
+  .day b{display:block;font-size:28px;font-weight:900;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .name{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;font-weight:800;line-height:1.25;overflow-wrap:anywhere;}
+  .race[open] .name{-webkit-line-clamp:none;}
+  .about{display:block;padding-top:2px;color:var(--soft);font-size:15px;line-height:1.4;}
+  .about b{font-weight:800;}
+  .run{color:var(--run);}.trail{color:var(--trail);}.swim{color:var(--swim);}.bike{color:var(--bike);}.multisport{color:var(--multisport);}.obstacle{color:var(--obstacle);}
+  .more{display:grid;gap:8px;padding:0 0 10px 54px;}
+  .more ul{list-style:none;}
+  .more li a{display:inline-block;padding:8px 0 5px;font-weight:700;}
+  .more .text{display:inline-flex;align-items:center;justify-self:start;}
+  .empty{padding:36px 0 8px;font-size:17px;}
+  footer{display:grid;gap:10px;margin-top:32px;color:var(--soft);font-size:15px;}
+  footer p{max-width:68ch;}
 
-  /* ---------- header ---------- */
-  header.hero{
-    background:
-      radial-gradient(ellipse 70% 60% at 12% 130%, #4a3a1c 0%, transparent 55%),
-      var(--navy-900);
-    border-bottom:3px solid var(--gold-500);
-    padding:2.6rem 0 2rem;
-  }
-  .eyebrow{
-    font-family:var(--font-mono);
-    font-size:.72rem;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--gold-300);
-    margin:0 0 .55rem;
-  }
-  h1{
-    font-family:var(--font-display);
-    font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:.02em;
-    font-size:clamp(2.1rem, 8vw, 2.9rem);
-    color:#f5f1e6;
-    margin:0 0 .5rem;
-    line-height:1.02;
-  }
-  .hero p{
-    color:#c7cedd;
-    margin:0;
-    font-size:.98rem;
-    max-width:46ch;
-  }
+  /* Filters: the whole screen on a phone, a panel on anything wider */
+  dialog{width:100%;max-width:none;height:100dvh;max-height:none;border:0;background:var(--paper);color:var(--ink);overscroll-behavior:contain;}
+  dialog::backdrop{background:#101629a6;}
+  .bar{position:sticky;top:0;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;background:var(--band);color:var(--on);}
+  .bar h2{padding:3px 0 0;font-size:18px;}
+  .bar button{min-height:44px;padding-top:3px;font-weight:700;justify-self:start;}
+  .bar .main{justify-self:end;padding:3px 18px 0;border-radius:22px;background:var(--on);color:var(--band);font-weight:800;}
+  .sheet{display:grid;gap:16px;padding:18px 16px 48px;}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  label{display:block;margin-bottom:4px;font-size:15px;font-weight:700;}
+  input,select{width:100%;min-height:48px;padding:4px 12px 0;border:2px solid var(--line);border-radius:12px;background:var(--paper);appearance:none;-webkit-appearance:none;}
+  select{padding-right:34px;background:var(--paper) var(--arrow) right 12px center / 12px no-repeat;font-weight:600;text-overflow:ellipsis;}
+  input:focus,select:focus{outline:0;border-color:var(--ink);}
+  .sheet p{color:var(--soft);}
 
-  /* ---------- next up ---------- */
-  .next-up{
-    margin-top:-1.6rem;
-    position:relative;
-    z-index:2;
+  @media (min-width:640px){
+    dialog{width:480px;height:fit-content;max-height:calc(100dvh - 48px);margin:auto;border-radius:20px;}
+    .bar{padding-top:8px;}
+    .sheet{padding:20px 24px 28px;}
+    .tabs{grid-auto-columns:minmax(60px,110px);margin-inline:auto;}
   }
-  .next-up-card{
-    background:var(--surface-0);
-    border:1px solid var(--line-200);
-    border-left:5px solid var(--gold-500);
-    border-radius:var(--radius);
-    padding:1.15rem 1.25rem;
-    box-shadow:0 10px 24px -14px rgba(15,22,38,.35);
-  }
-  .next-up-label{
-    font-family:var(--font-mono);
-    font-size:.68rem;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    color:var(--ink-400);
-    display:flex;
-    align-items:center;
-    gap:.5rem;
-    margin-bottom:.5rem;
-  }
-  .countdown{
-    font-family:var(--font-mono);
-    background:var(--navy-900);
-    color:var(--gold-300);
-    padding:.1rem .45rem;
-    border-radius:5px;
-    font-size:.72rem;
-  }
-  .next-up-name{
-    font-family:var(--font-display);
-    font-size:1.35rem;
-    font-weight:600;
-    margin:0 0 .3rem;
-    letter-spacing:.01em;
-  }
-  .next-up-meta{
-    font-size:.88rem;
-    color:var(--ink-600);
-    margin:0 0 .8rem;
-  }
-  .next-up-meta strong{color:var(--ink-900);}
-
-  /* ---------- filters ---------- */
-  .filters{
-    margin-top:1.6rem;
-    background:var(--surface-0);
-    border:1px solid var(--line-200);
-    border-radius:var(--radius);
-    padding:1rem 1.1rem 1.1rem;
-  }
-  .filters-row{display:flex; gap:.6rem; flex-wrap:wrap;}
-  .field{display:flex; flex-direction:column; gap:.3rem; flex:1 1 180px;}
-  .field label{
-    font-family:var(--font-mono);
-    font-size:.68rem;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:var(--ink-400);
-  }
-  input[type=text], input[type=date], select{
-    font-family:var(--font-body);
-    font-size:.92rem;
-    padding:.5rem .6rem;
-    border:1px solid var(--line-300);
-    border-radius:7px;
-    background:var(--surface-50);
-    color:var(--ink-900);
-    width:100%;
-  }
-  select{
-    appearance:none;
-    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23565f5c' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;
-    background-position:right .6rem center;
-    background-size:12px;
-    padding-right:2.2rem;
-  }
-  input[type=text]:focus-visible, input[type=date]:focus-visible, select:focus-visible, .pill:focus-visible, .reset-btn:focus-visible{
-    outline:2px solid var(--navy-700);
-    outline-offset:1px;
-  }
-  .type-pills{display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.85rem;}
-  .pill{
-    border:1.5px solid var(--pill-color, var(--line-300));
-    background:var(--surface-0);
-    color:var(--pill-color, var(--ink-600));
-    padding:.32rem .7rem;
-    border-radius:999px;
-    font-size:.78rem;
-    font-weight:600;
-    cursor:pointer;
-    transition:background-color .12s ease, color .12s ease;
-  }
-  .pill[aria-pressed="true"]{
-    background:var(--pill-color, var(--ink-600));
-    color:#fff;
-  }
-  .filters-foot{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:.9rem;
-    font-size:.8rem;
-    color:var(--ink-400);
-  }
-  .reset-btn{
-    background:none;
-    border:none;
-    color:var(--navy-700);
-    text-decoration:underline;
-    cursor:pointer;
-    font-size:.8rem;
-    padding:0;
-  }
-
-  /* ---------- list ---------- */
-  .race-list{margin-top:1.8rem; padding-bottom:3rem;}
-  .month-heading{
-    font-family:var(--font-display);
-    text-transform:uppercase;
-    letter-spacing:.06em;
-    font-size:.95rem;
-    color:var(--ink-600);
-    border-bottom:2px solid var(--line-200);
-    padding-bottom:.4rem;
-    margin:2rem 0 .9rem;
-  }
-  .month-heading:first-child{margin-top:0;}
-  .race-card{
-    background:var(--surface-0);
-    border:1px solid var(--line-200);
-    border-left:5px solid var(--card-color, var(--line-300));
-    border-radius:var(--radius);
-    padding:.95rem 1.1rem;
-    margin-bottom:.7rem;
-    display:flex;
-    gap:1rem;
-    align-items:flex-start;
-  }
-  .race-date{
-    font-family:var(--font-mono);
-    text-align:center;
-    flex:0 0 46px;
-    padding-top:.1rem;
-  }
-  .race-date .dow{display:block; font-size:.62rem; letter-spacing:.06em; color:var(--ink-400); text-transform:uppercase;}
-  .race-date .dom{display:block; font-size:1.35rem; font-weight:600; line-height:1.05; color:var(--ink-900);}
-  .race-date .mon{display:block; font-size:.68rem; color:var(--ink-600); text-transform:uppercase;}
-  .race-body{flex:1; min-width:0;}
-  .race-top{display:flex; justify-content:space-between; align-items:flex-start; gap:.6rem; flex-wrap:wrap;}
-  .race-name{font-weight:600; font-size:1rem; margin:0;}
-  .type-tag{
-    font-family:var(--font-mono);
-    font-size:.62rem;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:#fff;
-    background:var(--card-color, var(--ink-600));
-    padding:.18rem .5rem;
-    border-radius:5px;
-    white-space:nowrap;
-    flex-shrink:0;
-  }
-  .verified-tag{
-    font-family:var(--font-mono);
-    font-size:.68rem;
-    letter-spacing:.04em;
-    color:var(--c-swim);
-    margin:.4rem 0 0;
-    font-weight:600;
-  }
-  .race-detail{font-size:.85rem; color:var(--ink-600); margin:.35rem 0 0;}
-  .race-detail + .race-detail{margin-top:.15rem;}
-  .race-detail .k{color:var(--ink-400);}
-  .race-note{font-size:.8rem; color:var(--ink-400); margin:.35rem 0 0; font-style:italic;}
-  .race-link{
-    display:inline-flex;
-    align-items:center;
-    gap:.3rem;
-    margin-top:.65rem;
-    font-size:.82rem;
-    font-weight:600;
-    color:var(--navy-700);
-    text-decoration:none;
-    border-bottom:1.5px solid var(--gold-500);
-    padding-bottom:1px;
-  }
-
-  .empty-state{
-    text-align:center;
-    padding:2.4rem 1rem;
-    color:var(--ink-600);
-  }
-  .empty-state p{margin:.3rem 0;}
-
-  .results-count{font-size:.82rem; color:var(--ink-400); margin:1.1rem 0 0;}
-
-  footer{
-    border-top:1px solid var(--line-200);
-    padding:1.5rem 0 3rem;
-    font-size:.78rem;
-    color:var(--ink-400);
-  }
-  footer a{color:var(--ink-600);}
-
-  @media (prefers-reduced-motion: reduce){
-    *{transition:none !important;}
-  }
-
-  @media (max-width:480px){
-    .filters-row{flex-direction:column;}
-    .field{flex:1 1 auto;}
-  }
+  @media (min-width:1112px){.tabs{margin-left:calc((100% - 1080px) / 2);}}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Personal race tracker · Malta</p>
+<header class="band">
+  <div class="top">
     <h1>Malta Races</h1>
-    <p>Swim, run, trail and bike races around Malta — dates, distances, fees and entry links in one place. Use the filters below to check races elsewhere when you're travelling.</p>
+    <button type="button" id="filterBtn">Filter</button>
   </div>
+  <p class="sum"><b id="nextIn"></b><span id="nextRace">Loading…</span></p>
+  <div class="tabs" id="types" role="group" aria-label="Kinds of race to show"></div>
 </header>
 
-<div class="wrap">
-  <section class="next-up" id="nextUpSection"></section>
+<main>
+  <p id="showing" hidden><span id="resultsCount"></span><button type="button" class="text" id="resetBtn">Show all</button></p>
+  <div id="raceList"></div>
+  <footer>
+    <p id="dataStatus"></p>
+    <p>Distances and kinds are read from the listing, and fees aren’t in it. Check the event’s own site before you enter: small races can move at short notice. Races tagged Hand-checked were entered by hand.</p>
+    <p><a href="https://chetcutijc.github.io/chetcutijean.github.io/">All projects</a></p>
+  </footer>
+</main>
 
-  <section class="filters">
-    <div class="filters-row">
-      <div class="field">
-        <label for="searchInput">Search</label>
-        <input type="text" id="searchInput" placeholder="Race name…">
-      </div>
-      <div class="field">
-        <label for="countrySelect">Country</label>
-        <select id="countrySelect">
-          <option value="">All countries</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="citySelect">City</label>
-        <select id="citySelect">
-          <option value="">All cities</option>
-        </select>
-      </div>
+<dialog id="filters" aria-labelledby="filterTitle">
+  <div class="bar">
+    <button type="button" id="clearBtn">Clear</button>
+    <h2 id="filterTitle">Filter</h2>
+    <button type="button" class="main" id="doneBtn">Done</button>
+  </div>
+  <div class="sheet">
+    <div>
+      <label for="searchInput">Name or place</label>
+      <input type="search" id="searchInput" autocomplete="off">
     </div>
-    <div class="filters-row">
-      <div class="field">
+    <div id="countryField">
+      <label for="countrySelect">Country</label>
+      <select id="countrySelect"></select>
+    </div>
+    <div>
+      <label for="citySelect">Place</label>
+      <select id="citySelect"></select>
+    </div>
+    <div class="pair">
+      <div>
         <label for="fromDate">From</label>
         <input type="date" id="fromDate">
       </div>
-      <div class="field">
+      <div>
         <label for="toDate">To</label>
         <input type="date" id="toDate">
       </div>
     </div>
-    <div class="type-pills" id="typePills"></div>
-    <div class="filters-foot">
-      <span id="resultsCount"></span>
-      <button class="reset-btn" id="resetBtn" type="button">Reset filters</button>
-    </div>
-  </section>
-
-  <section class="race-list" id="raceList"></section>
-</div>
-
-<footer>
-  <div class="wrap">
-    <p id="dataStatus">Loading race data…</p>
-    <p>Races marked <strong>✓ hand-checked</strong> come from <code>races-curated.json</code> and won't change until someone edits them. Everything else comes from <code>races-auto.json</code>, refreshed automatically — see README.md for how both work, and for how to add a race by hand.</p>
-    <p>Always confirm dates, distances and fees on the event's own site before entering — small local races sometimes shift at short notice.</p>
+    <p id="matches" role="status"></p>
   </div>
-</footer>
+</dialog>
 
 <script>
-  // ============================================================
   // Race data is loaded at runtime from races-curated.json (hand-checked,
   // never touched by automation) and races-auto.json (refreshed weekly by
-  // .github/workflows/refresh-races.yml). See README.md to add races by
-  // hand, or to understand how the automated file gets rebuilt.
+  // .github/workflows/refresh-races.yml). TRI reads both files too. See
+  // README.md to add races by hand, or to understand how the automated file
+  // gets rebuilt.
   let RACES = [];
 
-  const TYPE_META = {
-    run:        { label: "Run",        color: "var(--c-run)"   },
-    trail:      { label: "Trail",      color: "var(--c-trail)" },
-    swim:       { label: "Swim",       color: "var(--c-swim)"  },
-    bike:       { label: "Bike",       color: "var(--c-bike)"  },
-    multisport: { label: "Multisport", color: "var(--c-multi)" },
-    obstacle:   { label: "Obstacle",   color: "var(--c-ocr)"   }
-  };
+  const TYPES = { run: "Run", trail: "Trail", swim: "Swim", bike: "Bike", multisport: "Multisport", obstacle: "Obstacle" };
+  const TYPES_KEY = "malta-races.types"; // the kinds picked on this device; none picked = all
 
-  const state = {
-    search: "",
-    from: "",
-    to: "",
-    country: "",
-    city: "",
-    activeTypes: new Set(Object.keys(TYPE_META))
-  };
+  const state = { search: "", from: "", to: "", country: "", city: "", types: new Set() };
+  try {
+    const stored = JSON.parse(localStorage.getItem(TYPES_KEY) || "[]");
+    if (Array.isArray(stored)) state.types = new Set(stored.filter(t => t in TYPES));
+  } catch (e) { /* storage unavailable: start with every kind */ }
+
+  const $ = id => document.getElementById(id);
 
   function parseLocalDate(str){
     const [y, m, d] = str.split("-").map(Number);
     return new Date(y, m - 1, d);
   }
 
-  function today(){
+  function todayStr(){
     const t = new Date();
-    t.setHours(0,0,0,0);
-    return t;
+    return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
   }
 
-  function daysUntil(dateStr){
-    const diff = parseLocalDate(dateStr) - today();
-    return Math.round(diff / 86400000);
-  }
-
-  function formatCountdown(n){
-    if (n === 0) return "today";
-    if (n === 1) return "tomorrow";
-    if (n > 1) return "in " + n + " days";
-    return "past";
-  }
+  const daysUntil = dateStr => Math.round((parseLocalDate(dateStr) - parseLocalDate(todayStr())) / 86400000);
+  const formatDate = (dateStr, options) => parseLocalDate(dateStr).toLocaleDateString("en-GB", options).replace(",", "");
+  const shortDate = dateStr => formatDate(dateStr, { weekday: "short", day: "numeric", month: "short" });
 
   // Race text comes from an outside feed (racescalendar.com), so it goes into
   // the page as text, never as markup: other apps share this site's address
@@ -432,38 +210,60 @@
     }
   }
 
-  function eventLinkHTML(url){
-    const u = safeUrl(url);
-    return u ? `<a class="race-link" href="${esc(u)}" target="_blank" rel="noopener">Event site →</a>` : "";
+  // ---- Tidying the feed for display. The files themselves stay as they are. ----
+
+  // "10K / 10 km (auto-detected…)" -> "10 km"
+  function distanceText(r){
+    const raw = String(r.distance ?? "").replace(/\s*\(auto-detected[^)]*\)/, "");
+    if (/^check event site/i.test(raw)) return "";
+    if (r.source === "curated") return raw.replace(/ · /g, ", ");
+    const parts = [...new Set(raw.split("/").map(p => p.trim())
+      .filter(p => p && !/^0+\s*m$/i.test(p))   // the tail of "2,000m elevation"
+      .map(p => p.replace(/^([\d.]+)\s*(km|k|m)$/i, (_, n, unit) => n + (/^m$/i.test(unit) ? " m" : " km"))))];
+    // Swim meets are named after the pool: "(50m LC)" is its length, not a race distance.
+    if (r.type === "swim" && parts.length === 1 && /^(25|50) m$/.test(parts[0]) && /\b[LS]C\b/.test(r.name)) return parts[0] + " pool";
+    return parts.join(", ");
   }
 
-  function buildTypePills(){
-    const wrap = document.getElementById("typePills");
-    wrap.innerHTML = "";
-    Object.entries(TYPE_META).forEach(([key, meta]) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pill";
-      btn.style.setProperty("--pill-color", meta.color);
-      btn.textContent = meta.label;
-      btn.setAttribute("aria-pressed", "true");
-      btn.addEventListener("click", () => {
-        if (state.activeTypes.has(key)) {
-          state.activeTypes.delete(key);
-          btn.setAttribute("aria-pressed", "false");
-        } else {
-          state.activeTypes.add(key);
-          btn.setAttribute("aria-pressed", "true");
-        }
-        render();
-      });
-      wrap.appendChild(btn);
-    });
+  function placeText(r){
+    const city = r.city && r.city !== r.country ? r.city : "";
+    return [city, r.country !== "Malta" ? r.country : ""].filter(Boolean).join(", ");
   }
+
+  // The feed cuts its text off at 220 letters, often mid-word: end at a sentence instead.
+  function noteText(r){
+    const text = String(r.notes ?? "").replace(/\s+/g, " ").trim();
+    if (text.length < 215 || /[.!?)]$/.test(text)) return text;
+    const sentence = text.match(/^.*[.!?](?=\s)/);
+    return sentence ? sentence[0] : text.replace(/\s+\S*$/, "") + "…";
+  }
+
+  const words = name => name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\b20\d\d\b/g, "").match(/[a-z0-9]+/g) || [];
+
+  // One entry per race: a hand-checked race hides the feed's copy of it, and
+  // the sessions of one meet become one entry with its sessions inside.
+  function mergeRaces(races){
+    const curated = races.filter(r => r.source === "curated");
+    const meets = new Map();
+    const list = [];
+    for (const r of [...races].sort((a, b) => a.date.localeCompare(b.date))){
+      if (r.source !== "curated" && curated.some(c => c.date === r.date && c.type === r.type && words(r.name).every(w => words(c.name).includes(w)))) continue;
+      const session = r.name.match(/^(.*?)[\s,–-]*\bSession (\d+)$/i);
+      if (!session){ list.push(r); continue; }
+      const key = session[1].toLowerCase() + "|" + r.city;
+      const meet = meets.get(key);
+      const entry = { label: "Session " + session[2], date: r.date, website: r.website };
+      if (meet){ meet.sessions.push(entry); meet.endDate = r.date; }
+      else { const first = { ...r, name: session[1], sessions: [entry] }; meets.set(key, first); list.push(first); }
+    }
+    return list;
+  }
+
+  // ---- Filters ----
 
   function matchesFilters(race){
-    if (!state.activeTypes.has(race.type)) return false;
-    if (state.from && race.date < state.from) return false;
+    if (state.types.size && !state.types.has(race.type)) return false;
+    if (state.from && (race.endDate || race.date) < state.from) return false;
     if (state.to && race.date > state.to) return false;
     if (state.country && race.country !== state.country) return false;
     if (state.city && race.city !== state.city) return false;
@@ -475,154 +275,135 @@
     return true;
   }
 
+  function renderTypes(){
+    const kinds = Object.keys(TYPES).filter(t => RACES.some(r => r.type === t) || state.types.has(t));
+    const tab = (key, count, label) =>
+      `<button type="button" class="tab" data-type="${key}" aria-pressed="${key ? state.types.has(key) : state.types.size === 0}"><b>${count}</b>${label}</button>`;
+    $("types").innerHTML = tab("", RACES.length, "All")
+      + kinds.map(t => tab(t, RACES.filter(r => r.type === t).length, t === "multisport" ? "Multi" : TYPES[t])).join("");
+  }
+
+  function setTypes(types){
+    state.types = types;
+    try { localStorage.setItem(TYPES_KEY, JSON.stringify([...types])); } catch (e) { /* just not remembered */ }
+    render();
+  }
+
+  // ---- Drawing ----
+
+  // The big number: days to the next race of the kinds picked.
   function renderNextUp(){
-    const section = document.getElementById("nextUpSection");
-    const upcoming = RACES.filter(r => r.date >= todayStr()).sort((a,b) => a.date.localeCompare(b.date));
-    if (upcoming.length === 0){
-      section.innerHTML = "";
+    const r = RACES.find(r => r.date >= todayStr() && (!state.types.size || state.types.has(r.type)));
+    if (!r){
+      $("nextIn").textContent = "No races";
+      $("nextRace").textContent = RACES.length ? "None of this kind coming up." : "";
       return;
     }
-    const r = upcoming[0];
-    const meta = TYPE_META[r.type];
-    section.innerHTML = `
-      <div class="next-up-card" style="--card-color:${meta.color}">
-        <p class="next-up-label">Next up <span class="countdown">${formatCountdown(daysUntil(r.date))}</span></p>
-        <p class="next-up-name">${esc(r.name)}</p>
-        <p class="next-up-meta"><strong>${formatDateLong(r.date)}</strong> · ${meta.label} · ${esc(r.city)}</p>
-        ${eventLinkHTML(r.website)}
-      </div>
-    `;
+    const n = daysUntil(r.date);
+    $("nextIn").textContent = n === 0 ? "Today" : n === 1 ? "Tomorrow" : n + " days";
+    const url = safeUrl(r.website);
+    const name = esc(r.name) + (n === 0 ? "" : ", " + shortDate(r.date));
+    $("nextRace").innerHTML = (n > 1 ? "to " : "") + (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${name}</a>` : name);
   }
 
-  function todayStr(){
-    const t = today();
-    const mm = String(t.getMonth()+1).padStart(2,"0");
-    const dd = String(t.getDate()).padStart(2,"0");
-    return t.getFullYear() + "-" + mm + "-" + dd;
-  }
-
-  function formatDateLong(dateStr){
-    return parseLocalDate(dateStr).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-  }
-
-  function monthLabel(dateStr){
-    return parseLocalDate(dateStr).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-  }
-
-  function raceCardHTML(r){
-    const meta = TYPE_META[r.type];
-    const d = parseLocalDate(r.date);
-    const dow = d.toLocaleDateString("en-GB", { weekday: "short" });
-    const dom = d.getDate();
-    const mon = d.toLocaleDateString("en-GB", { month: "short" });
+  function raceHTML(r){
+    const about = [distanceText(r), placeText(r)].filter(Boolean).map(esc).join(", ");
+    const url = safeUrl(r.website);
+    const several = r.sessions && r.sessions.length > 1;
+    const note = several ? "" : noteText(r);   // a session's text only describes that session
+    const fee = /^check event site/i.test(r.fee || "") ? "" : String(r.fee || "").replace(/ · /g, ", ");
+    const until = r.endDate && r.endDate !== r.date ? "until " + shortDate(r.endDate) : "";
+    const extra = [several ? r.sessions.length + " sessions" : "", until].filter(Boolean).join(", ");
     return `
-      <article class="race-card" style="--card-color:${meta.color}">
-        <div class="race-date">
-          <span class="dow">${dow}</span>
-          <span class="dom">${dom}</span>
-          <span class="mon">${mon}</span>
+      <details class="race">
+        <summary>
+          <span class="day">${formatDate(r.date, { weekday: "short" })}<b>${parseLocalDate(r.date).getDate()}</b></span>
+          <span>
+            <span class="name">${esc(r.name)}</span>
+            <span class="about"><b class="${r.type in TYPES ? r.type : ""}">${esc(TYPES[r.type] || r.type)}</b>${about ? ", " + about : ""}</span>
+            ${extra ? `<span class="about">${extra[0].toUpperCase() + extra.slice(1)}</span>` : ""}
+          </span>
+        </summary>
+        <div class="more">
+          ${r.source === "curated" ? "<p><b>Hand-checked</b></p>" : ""}
+          ${note ? `<p>${esc(note)}</p>` : ""}
+          ${fee ? `<p>Fee: ${esc(fee)}</p>` : ""}
+          ${several
+            ? `<ul>${r.sessions.map(s => { const link = safeUrl(s.website), text = `${s.label}, ${shortDate(s.date)}`; return `<li>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${text}</a>` : text}</li>`; }).join("")}</ul>`
+            : url ? `<a class="text" href="${esc(url)}" target="_blank" rel="noopener">Event site</a>` : ""}
         </div>
-        <div class="race-body">
-          <div class="race-top">
-            <p class="race-name">${esc(r.name)}</p>
-            <span class="type-tag" style="--card-color:${meta.color}">${meta.label}</span>
-          </div>
-          ${r.source === "curated" ? `<p class="verified-tag">✓ Hand-checked</p>` : ""}
-          <p class="race-detail"><span class="k">Distance —</span> ${esc(r.distance)}</p>
-          <p class="race-detail"><span class="k">Where —</span> ${esc(r.city)}, ${esc(r.country)}</p>
-          <p class="race-detail"><span class="k">Fee —</span> ${esc(r.fee)}</p>
-          ${r.notes ? `<p class="race-note">${esc(r.notes)}</p>` : ""}
-          ${eventLinkHTML(r.website)}
-        </div>
-      </article>
-    `;
+      </details>`;
   }
 
   function render(){
+    renderTypes();
     renderNextUp();
 
-    const filtered = RACES
-      .filter(matchesFilters)
-      .sort((a,b) => a.date.localeCompare(b.date));
+    const filtered = RACES.filter(matchesFilters);
+    const extra = ["search", "from", "to", "country", "city"].filter(k => state[k]).length;
+    $("filterBtn").textContent = extra ? `Filter (${extra})` : "Filter";
+    $("resultsCount").textContent = `Showing ${filtered.length} of ${RACES.length} races.`;
+    $("showing").hidden = !extra && !state.types.size;
+    $("matches").textContent = `${filtered.length} ${filtered.length === 1 ? "race matches" : "races match"}.`;
 
-    const list = document.getElementById("raceList");
-    document.getElementById("resultsCount").textContent = filtered.length + " of " + RACES.length + " races";
-
-    if (filtered.length === 0){
-      list.innerHTML = `
-        <div class="empty-state">
-          <p><strong>No races match your filters.</strong></p>
-          <p>Try widening the date range, clearing the search, or turning more types back on.</p>
-        </div>
-      `;
+    if (!filtered.length){
+      $("raceList").innerHTML = `<p class="empty">${RACES.length ? "No races match. Try fewer filters or another kind." : "No races listed right now."}</p>`;
       return;
     }
 
-    let html = "";
-    let currentMonth = "";
+    const months = new Map();
     filtered.forEach(r => {
-      const label = monthLabel(r.date);
-      if (label !== currentMonth){
-        html += `<h2 class="month-heading">${label}</h2>`;
-        currentMonth = label;
-      }
-      html += raceCardHTML(r);
+      const label = formatDate(r.date, { month: "long", year: "numeric" });
+      if (!months.has(label)) months.set(label, []);
+      months.get(label).push(r);
     });
-    list.innerHTML = html;
+    $("raceList").innerHTML = [...months].map(([label, races]) =>
+      `<h2>${label}</h2><div class="rows">${races.map(raceHTML).join("")}</div>`).join("");
   }
 
-  function getCountries(){
-    const countries = new Set(RACES.map(r => r.country).filter(Boolean));
-    return Array.from(countries).sort();
+  function fillSelect(id, all, values){
+    $(id).innerHTML = `<option value="">${all}</option>` + values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
   }
-
-  function getCities(country){
-    const cities = new Set(RACES.filter(r => !country || r.country === country).map(r => r.city).filter(Boolean));
-    return Array.from(cities).sort();
-  }
-
-  function populateCountries(){
-    const select = document.getElementById("countrySelect");
-    const countries = getCountries();
-    select.innerHTML = '<option value="">All countries</option>';
-    countries.forEach(c => {
-      const opt = document.createElement("option");
-      opt.value = c;
-      opt.textContent = c;
-      select.appendChild(opt);
-    });
-  }
+  const unique = values => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
 
   function updateCities(){
-    const select = document.getElementById("citySelect");
-    const cities = getCities(state.country);
-    select.innerHTML = '<option value="">All cities</option>';
-    cities.forEach(c => {
-      const opt = document.createElement("option");
-      opt.value = c;
-      opt.textContent = c;
-      select.appendChild(opt);
-    });
+    fillSelect("citySelect", "Everywhere", unique(RACES.filter(r => !state.country || r.country === state.country).map(r => r.city)));
     state.city = "";
   }
 
-  document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value.trim(); render(); });
-  document.getElementById("countrySelect").addEventListener("change", e => { state.country = e.target.value; updateCities(); render(); });
-  document.getElementById("citySelect").addEventListener("change", e => { state.city = e.target.value; render(); });
-  document.getElementById("fromDate").addEventListener("change", e => { state.from = e.target.value; render(); });
-  document.getElementById("toDate").addEventListener("change", e => { state.to = e.target.value; render(); });
-  document.getElementById("resetBtn").addEventListener("click", () => {
-    state.search = ""; state.from = ""; state.to = ""; state.country = ""; state.city = "";
-    state.activeTypes = new Set(Object.keys(TYPE_META));
-    document.getElementById("searchInput").value = "";
-    document.getElementById("countrySelect").value = "";
-    document.getElementById("citySelect").value = "";
-    document.getElementById("fromDate").value = "";
-    document.getElementById("toDate").value = "";
+  function clearFilters(){
+    Object.assign(state, { search: "", from: "", to: "", country: "", city: "" });
+    ["searchInput", "fromDate", "toDate", "countrySelect"].forEach(id => { $(id).value = ""; });
     updateCities();
-    buildTypePills();
-    render();
+  }
+
+  $("types").addEventListener("click", e => {
+    const tab = e.target.closest(".tab");
+    if (!tab) return;
+    const types = new Set(tab.dataset.type ? state.types : []);
+    if (tab.dataset.type && !types.delete(tab.dataset.type)) types.add(tab.dataset.type);
+    setTypes(types);
+    const again = $("types").querySelector(`[data-type="${tab.dataset.type}"]`);
+    if (again) again.focus({ preventScroll: true });
   });
+  $("searchInput").addEventListener("input", e => { state.search = e.target.value.trim(); render(); });
+  $("searchInput").addEventListener("keydown", e => { if (e.key === "Enter") $("filters").close(); });
+  $("countrySelect").addEventListener("change", e => { state.country = e.target.value; updateCities(); render(); });
+  $("citySelect").addEventListener("change", e => { state.city = e.target.value; render(); });
+  $("fromDate").addEventListener("change", e => { state.from = e.target.value; render(); });
+  $("toDate").addEventListener("change", e => { state.to = e.target.value; render(); });
+  $("filterBtn").addEventListener("click", () => $("filters").showModal());
+  $("doneBtn").addEventListener("click", () => $("filters").close());
+  $("clearBtn").addEventListener("click", () => { clearFilters(); render(); });
+  $("resetBtn").addEventListener("click", () => { clearFilters(); setTypes(new Set()); });
+  // A tap beside the panel closes it. On a phone the panel fills the screen, so an empty part of it isn't "beside".
+  $("filters").addEventListener("click", e => {
+    if (e.target !== $("filters")) return;
+    const box = $("filters").getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) $("filters").close();
+  });
+
+  // ---- Loading ----
 
   async function loadJSON(path){
     const res = await fetch(path, { cache: "no-store" });
@@ -631,68 +412,39 @@
   }
 
   function formatRefreshed(iso){
-    if (!iso) return "unknown";
-    try {
-      const d = new Date(iso);
-      return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) +
-        " at " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-    } catch (e) {
-      return iso;
-    }
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? "on an unknown date" : "on " + d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
 
   async function loadData(){
-    const status = document.getElementById("dataStatus");
-    const results = await Promise.allSettled([
-      loadJSON("races-curated.json"),
-      loadJSON("races-auto.json")
-    ]);
+    const [curated, auto] = await Promise.allSettled([loadJSON("races-curated.json"), loadJSON("races-auto.json")]);
 
-    const [curatedResult, autoResult] = results;
-    let races = [];
-    let statusParts = [];
-
-    if (curatedResult.status === "fulfilled"){
-      races = races.concat(curatedResult.value.races || []);
-    } else {
-      console.warn("Could not load races-curated.json:", curatedResult.reason);
-    }
-
-    if (autoResult.status === "fulfilled"){
-      const autoData = autoResult.value;
-      races = races.concat(autoData.races || []);
-      statusParts.push("Auto list last refreshed " + formatRefreshed(autoData.generatedAt) + ".");
-    } else {
-      console.warn("Could not load races-auto.json:", autoResult.reason);
-      statusParts.push("Couldn't load the auto-refreshed list just now.");
-    }
-
-    if (curatedResult.status === "rejected" && autoResult.status === "rejected"){
-      status.innerHTML = "Couldn't load race data. If you're viewing this file directly from disk, that's expected — " +
-        "browsers block local file requests. View it via the hosted GitHub Pages link instead, or run a local server " +
-        "(<code>python3 -m http.server</code>) from this folder.";
+    if (curated.status === "rejected" && auto.status === "rejected"){
+      $("nextIn").textContent = "";
+      $("nextRace").textContent = "The races didn’t load. Check your connection and reload the page.";
       return;
     }
 
-    // Safety net: if the same race ends up in both files, keep the curated
-    // copy (it's concatenated first above, so it wins ties here). Keyed on
-    // name+date rather than website, since series races often share one
-    // registration link across several dates.
+    // Curated races come first, so they win the tie if a race is in both files under the same name.
+    const races = [...(curated.value?.races || []), ...(auto.value?.races || [])];
     const seen = new Set();
     const todayISO = todayStr();
-    RACES = races.filter(r => {
+    RACES = mergeRaces(races.filter(r => {
       // Hide finished races. Multi-day events stay visible until their last day.
       if ((r.endDate || r.date) < todayISO) return false;
       const key = r.name.trim().toLowerCase() + "|" + r.date;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
-    });
+    }));
 
-    status.textContent = statusParts.join(" ");
-    populateCountries();
+    $("dataStatus").textContent = auto.status === "fulfilled"
+      ? `List refreshed ${formatRefreshed(auto.value.generatedAt)} from racescalendar.com.`
+      : "The automatic list didn’t load, so only hand-checked races are shown.";
+    const countries = unique(RACES.map(r => r.country));
+    fillSelect("countrySelect", "All countries", countries);
+    $("countryField").hidden = countries.length < 2;
     updateCities();
-    buildTypePills();
     render();
   }
 
